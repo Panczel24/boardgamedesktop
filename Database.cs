@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
+using System.Xml.Linq;
 
 namespace boardgamedesktop
 {
@@ -51,6 +52,28 @@ namespace boardgamedesktop
                 
             }
 
+        }
+
+        public static List<string> GetCategories()
+        {
+            List<string> categories = new List<string>();
+
+            using (var conn = new MySqlConnection(ConnectionString))
+            {
+                conn.Open();
+                string query = "SELECT DISTINCT category from boardgames";
+                using(var cmd = new MySqlCommand(query, conn)) 
+                using(var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        categories.Add(reader.GetString("category"));
+                    }
+                }
+                
+
+            }
+            return categories;
         }
     }
 }

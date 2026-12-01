@@ -23,8 +23,11 @@ namespace boardgamedesktop
             try
             {
                 datagridBoardGames.ItemsSource=Database.GetBoardGames();
+                textboxCategory.ItemsSource = Database.GetCategories();
 
-            }catch(Exception e)
+
+            }
+            catch(Exception e)
             {
                 MessageBox.Show("nem sikerült kapcsolódni az adatbázishoz\n" + e.Message, "adatbazis hiba", MessageBoxButton.OK, MessageBoxImage.Error);
                 Application.Current.Shutdown();
@@ -33,7 +36,7 @@ namespace boardgamedesktop
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(textboxName.Text) || string.IsNullOrWhiteSpace(textboxCategory.Text) || string.IsNullOrWhiteSpace(textboxPlayers.Text))
+            if (string.IsNullOrWhiteSpace(textboxName.Text) || textboxCategory.SelectedItem ==null || string.IsNullOrWhiteSpace(textboxPlayers.Text))
             {
                 MessageBox.Show("Minden mezőt ki kell tölteni");
                 return;
@@ -48,10 +51,13 @@ namespace boardgamedesktop
             Database.AddBoardgames(textboxName.Text, textboxCategory.Text, players);
             datagridBoardGames.ItemsSource = Database.GetBoardGames();
             textboxName.Clear();
-            textboxCategory.Clear();
+            textboxCategory.SelectedIndex = -1;
             textboxPlayers.Clear();
 
             MessageBox.Show("sikeres felvétel");
         }
+
+
+        
     }
 }
