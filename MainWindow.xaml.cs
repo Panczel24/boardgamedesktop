@@ -19,6 +19,39 @@ namespace boardgamedesktop
         public MainWindow()
         {
             InitializeComponent();
+
+            try
+            {
+                datagridBoardGames.ItemsSource=Database.GetBoardGames();
+
+            }catch(Exception e)
+            {
+                MessageBox.Show("nem sikerült kapcsolódni az adatbázishoz\n" + e.Message, "adatbazis hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+                Application.Current.Shutdown();
+            }
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(textboxName.Text) || string.IsNullOrWhiteSpace(textboxCategory.Text) || string.IsNullOrWhiteSpace(textboxPlayers.Text))
+            {
+                MessageBox.Show("Minden mezőt ki kell tölteni");
+                return;
+            }
+
+            if (!int.TryParse(textboxPlayers.Text, out int players) || players<1)
+            {
+                MessageBox.Show("játékosok száma pozitiv egesz szam legyen");
+                return;
+            }
+
+            Database.AddBoardgames(textboxName.Text, textboxCategory.Text, players);
+            datagridBoardGames.ItemsSource = Database.GetBoardGames();
+            textboxName.Clear();
+            textboxCategory.Clear();
+            textboxPlayers.Clear();
+
+            MessageBox.Show("sikeres felvétel");
         }
     }
 }
